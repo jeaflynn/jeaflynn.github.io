@@ -18,6 +18,8 @@ GitHub Actions runs these checks on pull requests and pushes to `main`. They ver
 ## Update the portfolio
 
 - Edit the introduction, project descriptions, experience, skills and bio in `index.html`. The page works without JavaScript.
+- Brush is a team project from Texas State. Its expandable notes explain the implementation without requiring access to the app repository.
+- The header and favicon share `images/prompt.svg`. The small workstation image uses pixel scaling, while `images/desk.webp` supplies the larger social preview. If the artwork changes, check the cursor position in `styles.css`.
 - Use a public copy of `Jesse-Flynn-Resume.pdf` with contact details suitable for the web.
 - Project covers use inline SVG and [a QR code for jflynn.dev](images/site-qr.svg). Each cover plays once as it scrolls into view and replays on mouse hover. The animations in `script.js` respect the visitor’s reduced motion setting.
 - Test keyboard navigation, contact links and the mobile menu after changing the layout. Check the static illustrations with reduced motion enabled.

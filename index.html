@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Jesse Flynn | Computer Science at Texas State</title>
   <meta name="description" content="Jesse Flynn, a Texas State computer science senior graduating in May 2027. Explore my work in mobile and web development, computer vision, and cloud infrastructure.">
-  <meta name="theme-color" content="#fafbfc">
+  <meta name="theme-color" content="#fcfbf8">
   <link rel="canonical" href="https://jflynn.dev/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://jflynn.dev/">
   <meta property="og:title" content="Jesse Flynn | Computer Science at Texas State">
-  <meta property="og:description" content="Selected projects and experience in software development, teaching, and cloud engineering.">
-  <meta property="og:image" content="https://jflynn.dev/images/workstation.webp">
-  <meta property="og:image:alt" content="A gray and white tuxedo cat asleep on a vintage computer.">
-  <link rel="icon" href="images/monogram.svg" type="image/svg+xml">
+  <meta property="og:description" content="Jesse Flynn’s work in app development, computer vision, and cloud engineering.">
+  <meta property="og:image" content="https://jflynn.dev/images/desk.webp">
+  <meta property="og:image:alt" content="Pixel art of a gray and white tuxedo cat asleep on a vintage computer.">
+  <link rel="icon" href="images/prompt.svg" type="image/svg+xml" sizes="any">
   <link rel="preload" as="font" href="fonts/dm-sans-700.woff" type="font/woff" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
@@ -34,7 +34,7 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="#home" aria-label="jflynn.dev home"><img src="images/monogram.svg" width="38" height="30" alt="">jflynn<span>.dev</span></a>
+      <a class="brand" href="#home" aria-label="jflynn.dev home"><img src="images/prompt.svg" width="36" height="36" alt="">jflynn<span>.dev</span></a>
       <nav id="nav" aria-label="Main">
         <a href="#projects">Projects</a>
         <a href="#experience">Experience</a>
@@ -59,14 +59,16 @@
           </div>
           <h1 id="name">Jesse Flynn<span>.</span></h1>
           <p class="role">Computer Science at Texas State</p>
-          <p class="lead">I build iOS and web apps. I’ve automated cloud infrastructure as a DevOps intern and reviewed code for over 100 students as a teaching assistant.</p>
+          <p class="lead">I build apps for iOS and the web. I’ve also written computer vision software in Python and automated cloud infrastructure as a DevOps intern.</p>
           <div class="cta">
             <a class="btn primary" href="Jesse-Flynn-Resume.pdf" target="_blank" rel="noopener" aria-label="View résumé (PDF, opens in a new tab)"><svg aria-hidden="true"><use href="#file"/></svg>Résumé</a>
             <a href="https://github.com/jeaflynn" aria-label="GitHub"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
             <a href="https://www.linkedin.com/in/jessefly/" aria-label="LinkedIn"><svg aria-hidden="true"><use href="#linkedin"/></svg>LinkedIn</a>
           </div>
         </div>
-        <img class="station" src="images/workstation.webp" alt="My gray and white tuxedo cat, asleep on a vintage computer." width="1200" height="800" fetchpriority="high">
+        <div class="station">
+          <img src="images/desk-pixel.webp" alt="Pixel art of my gray and white tuxedo cat asleep on a vintage computer." width="270" height="180" fetchpriority="high">
+        </div>
       </div>
     </section>
 
@@ -91,8 +93,23 @@
           </div>
           <div class="project-text">
             <h3>Brush</h3>
-            <p>My team built an iOS app where everyone draws the same daily prompt. We used Firebase Authentication to tie each drawing to its creator and Firestore to update the gallery in real time.</p>
-            <ul class="tags"><li>SwiftUI</li><li>Firebase</li><li>Bitbucket</li></ul>
+            <p>My team at Texas State built an iOS app where friends get 15 minutes to draw the day’s prompt. They share their drawings and award medals that determine their leaderboard rankings.</p>
+            <ul class="tags"><li>SwiftUI</li><li>PencilKit</li><li>Firebase</li></ul>
+            <details class="implementation">
+              <summary>
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-13-4 16"/></svg>
+                How it works
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg>
+              </summary>
+              <dl>
+                <dt>Timed drawings</dt>
+                <dd>We embedded a PencilKit canvas in SwiftUI. When time runs out, Brush saves the drawing on the device and uploads a JPEG to Firebase Storage.</dd>
+                <dt>Friend search</dt>
+                <dd>After a 300 ms pause in typing, Brush searches Firestore for usernames. Swift task groups check matches in parallel for friendships and pending requests.</dd>
+                <dt>Two-way friendships</dt>
+                <dd>A Firestore listener delivers requests in real time. Accepting one updates both friends lists and clears the request in one batch, so all three changes succeed or fail together.</dd>
+              </dl>
+            </details>
           </div>
         </article>
         <article class="project" id="card-recognition">
@@ -114,14 +131,14 @@
                   <path d="m42-51 6 8-6 8-6-8zM0-25 19 0 0 25-19 0Z" fill="currentColor"/>
                   <text x="42" y="-57">A</text>
                 </g>
-                <g class="playing" transform="translate(280 112)" color="#15223a" fill="currentColor">
+                <g class="playing" transform="translate(280 112)" color="#201e1b" fill="currentColor">
                   <use href="#paper"/>
                   <g id="index-ace"><text x="-42" y="-57">A</text><use href="#spade" transform="translate(-42 -44) scale(.33)"/></g>
                   <use href="#index-ace" transform="rotate(180)"/>
                   <use href="#spade" transform="scale(1.25)"/>
                 </g>
               </g>
-              <g stroke="#83f6c7" stroke-width="3">
+              <g stroke="#a2efb3" stroke-width="3">
                 <path class="brackets" d="M214 49V20h29m74 0h29v29m0 126v29h-29m-74 0h-29v-29"/>
                 <path class="scan" d="M206 22h148"/>
               </g>
@@ -129,7 +146,7 @@
           </div>
           <div class="project-text">
             <h3>Playing Card Recognition</h3>
-            <p>I used OpenCV to find playing cards in photos and correct for the camera angle. The program compares each card’s corner to a set of templates to read its rank and suit.</p>
+            <p>I used OpenCV to find a playing card in a photo and correct for the camera angle. The program matches the corner symbols against templates, then labels the original photo with the rank and suit.</p>
             <ul class="tags"><li>Python</li><li>OpenCV</li><li>NumPy</li></ul>
             <div class="project-links">
               <a href="https://github.com/jeaflynn/Final-CS-4337" aria-label="Playing Card Recognition source on GitHub"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
@@ -138,11 +155,11 @@
         </article>
         <article class="project" id="algorithm-visualizer">
           <div class="cover sorting" aria-hidden="true">
-            <svg class="bars" viewBox="0 0 560 230" fill="#84aaff">
-              <g stroke="#d9e6ff" stroke-opacity=".13" stroke-dasharray="3 5">
+            <svg class="bars" viewBox="0 0 560 230" fill="#ffba6d">
+              <g stroke="#fff4dc" stroke-opacity=".13" stroke-dasharray="3 5">
                 <path d="M58 48h444M58 96h444M58 144h444"/>
               </g>
-              <path stroke="#9caccc" d="M58 192H502"/>
+              <path stroke="#b9ac96" d="M58 192H502"/>
               <g transform="translate(81 192)">
                 <rect x="0" y="-94" width="16" height="94" rx="2"/>
                 <rect x="22" y="-42" width="16" height="42" rx="2"/>
@@ -238,9 +255,9 @@
       <div class="portrait"><img src="images/jesse.webp" loading="lazy" width="720" height="900" alt="Jesse Flynn"></div>
       <div class="bio">
         <h2 id="about-title">About me<span>.</span></h2>
-        <p>Before Texas State, I spent four years as an Army combat medic. Part of my job was teaching soldiers how to treat injuries. I got back into teaching in college, this time as a TA for object-oriented programming and software engineering.</p>
-        <p>Grading 40 to 60 solutions to the same assignment made me picky about readable code. Two programs can pass the same tests. One takes five minutes to understand and the other takes an afternoon. I try to write the one I’d want to inherit.</p>
-        <p>I spent a summer studying Japanese in Nagoya and built a <a href="https://jflynn.dev/Gilman/">study abroad checklist</a> for other STEM students when I got back. Outside of class, I like trying new recipes and playing games with my brothers.</p>
+        <p>I spent four years as an Army combat medic before coming to Texas State to study computer science. I started out building apps, and my DevOps internship got me curious about everything that happens after I push the code.</p>
+        <p>I like problems that look simple at first, which is how I ended up spending so much time thinking about sideways playing cards. My card reader tries all four rotations and keeps the one with the strongest match for both rank and suit.</p>
+        <p>I also spent a summer studying Japanese in Nagoya. When I got back, I built a <a href="https://jflynn.dev/Gilman/">study abroad checklist</a> for other STEM students. In my free time, I like trying new recipes and playing games with my brothers.</p>
       </div>
     </section>
 
