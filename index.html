@@ -1,208 +1,305 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jesse Flynn - Portfolio</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jesse Flynn | Computer Science at Texas State</title>
+  <meta name="description" content="Jesse Flynn is an Army veteran and computer science senior in the Honors College at Texas State. Explore his work in software development and cloud engineering.">
+  <meta name="theme-color" content="#fcfbf8">
+  <link rel="canonical" href="https://jflynn.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jflynn.dev/">
+  <meta property="og:title" content="Jesse Flynn | Computer Science at Texas State">
+  <meta property="og:description" content="Software projects and cloud engineering experience from Jesse Flynn, an Army veteran and computer science senior at Texas State.">
+  <meta property="og:image" content="https://jflynn.dev/images/desk.webp">
+  <meta property="og:image:alt" content="Pixel art of a gray and white tuxedo cat asleep on a vintage computer.">
+  <link rel="icon" href="images/prompt.svg" type="image/svg+xml" sizes="any">
+  <link rel="preload" as="font" href="fonts/dm-sans-700.woff" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-    <header>
-        <div class="container">
-            <h1>Jesse Flynn</h1>
-            <p>Software Developer</p>
-            <p><small>Website is currently under construction... still pretty boring so far.</small></p>
-        </div>
-    </header>
-
-    <nav>
-        <div class="container">
-            <ul>
-                <li><a href="#about">About</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </div>
-    </nav>
-
-    <div class="image-gallery">
-    <div class="gallery-container-simple">
-        <button class="gallery-btn prev" onclick="changeSlide(-1)">
-            <i class="fas fa-chevron-left"></i>
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6.5 9 6 9-6"/></symbol>
+    <symbol id="file" viewBox="0 0 24 24"><path d="M6 2h8l5 5v13q0 2-2 2H6q-2 0-2-2V4q0-2 2-2Z"/><path d="M13 2v6h6M8 12h7m-7 4h6"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+    <symbol id="cap" viewBox="0 0 24 24"><path d="m1 9 11-5 11 5-11 5zM5 11v5q6 5 14 0v-5m3-1v7"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.5 16 12l-6 3.5z" fill="currentColor" stroke-width="1"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.61c.58.1.8-.25.8-.56l-.02-2.16c-3.23.7-3.9-1.36-3.9-1.36-.53-1.35-1.3-1.7-1.3-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.2 1.77 1.2 1.04 1.77 2.73 1.26 3.4.96.1-.76.4-1.26.74-1.55-2.58-.3-5.3-1.29-5.3-5.74 0-1.27.46-2.31 1.2-3.13-.12-.3-.52-1.48.12-3.08 0 0 .97-.32 3.2 1.19a11 11 0 0 1 5.8 0c2.21-1.51 3.19-1.19 3.19-1.19.64 1.6.24 2.77.12 3.08a4.5 4.5 0 0 1 1.19 3.13c0 4.47-2.72 5.44-5.31 5.73.41.36.79 1.07.79 2.16l-.02 3.17c0 .3.2.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+    <symbol id="linkedin" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M3 1.5h18c.9 0 1.5.6 1.5 1.5v18c0 .9-.6 1.5-1.5 1.5H3A1.5 1.5 0 0 1 1.5 21V3c0-.9.6-1.5 1.5-1.5Zm2 8h3v10H5zm1.5-5.1a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6Zm3.7 5.1h3v1.4h.1c.42-.81 1.45-1.65 3-1.65 3.17 0 3.76 2.09 3.76 4.81v5.44H17v-4.82c0-1.15-.03-2.63-1.64-2.63-1.66 0-1.94 1.26-1.94 2.55v4.9H10.2z"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></symbol>
+  </svg>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#home" aria-label="jflynn.dev home"><img src="images/prompt.svg" width="36" height="36" alt="">jflynn<span>.dev</span></a>
+      <nav id="nav" aria-label="Main">
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#about">About</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn dark" href="#contact"><svg aria-hidden="true"><use href="#mail"/></svg>Get in touch</a>
+        <button class="menu-toggle icon-button" type="button" aria-label="Toggle navigation" aria-controls="nav" aria-expanded="false" hidden>
+          <svg aria-hidden="true"><use href="#menu"/></svg>
         </button>
-        <img id="gallery-img" src="images/img1.jpg" alt="Jesse Flynn">
-        <button class="gallery-btn next" onclick="changeSlide(1)">
-            <i class="fas fa-chevron-right"></i>
-        </button>
+      </div>
     </div>
-    <div class="gallery-dots">
-        <span class="dot active" onclick="currentSlide(0)"></span>
-        <span class="dot" onclick="currentSlide(1)"></span>
-        <span class="dot" onclick="currentSlide(2)"></span>
-        <span class="dot" onclick="currentSlide(3)"></span>
+  </header>
+  <main id="main">
+    <section class="hero" id="home" aria-labelledby="name">
+      <div class="wrap hero-inner">
+        <div class="intro">
+          <div class="location">
+            <span><svg aria-hidden="true"><use href="#pin"/></svg>Austin, TX</span>
+            <span><svg aria-hidden="true"><use href="#cap"/></svg>Graduating May 2027</span>
+          </div>
+          <h1 id="name">Jesse Flynn<span>.</span></h1>
+          <p class="role">Computer Science at Texas State</p>
+          <p class="lead">I’m an Army veteran and Honors College senior with experience building software and automating the infrastructure behind it.</p>
+          <div class="cta">
+            <a class="btn primary" href="Jesse-Flynn-Resume.pdf" target="_blank" rel="noopener" aria-label="View résumé (PDF, opens in a new tab)"><svg aria-hidden="true"><use href="#file"/></svg>Résumé</a>
+            <a href="https://github.com/jeaflynn" aria-label="GitHub"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+            <a href="https://www.linkedin.com/in/jessefly/" aria-label="LinkedIn"><svg aria-hidden="true"><use href="#linkedin"/></svg>LinkedIn</a>
+          </div>
+        </div>
+        <div class="station">
+          <img src="images/desk-pixel.webp" alt="Pixel art of my gray and white tuxedo cat asleep on a vintage computer." width="270" height="180" fetchpriority="high">
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="projects" aria-labelledby="project-heading">
+      <h2 id="project-heading">Selected projects<span>.</span></h2>
+      <div class="projects">
+        <article class="project" id="brush">
+          <div class="cover paint" aria-hidden="true">
+            <svg class="lettering" viewBox="0 0 560 230" fill="none">
+              <defs>
+                <linearGradient id="ink" x1="0" y1="0" x2="1" y2=".7">
+                  <stop stop-color="#fff4ca"/><stop offset=".5" stop-color="#fffdf7"/><stop offset="1" stop-color="#fbd29d"/>
+                </linearGradient>
+              </defs>
+              <g transform="rotate(-8 280 115)" stroke="url(#ink)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
+                <path pathLength="1" d="M148 64C131 59 158 30 220 40C274 49 217 104 168 105C235 85 227 146 150 165C109 175 113 152 143 142"/>
+                <path pathLength="1" d="M192 52Q177 71 143 165"/>
+                <path pathLength="1" d="M203 152Q226 134 238 103C247 80 224 112 251 105L263 101C240 140 236 174 280 123L295 97C267 148 271 184 324 102C300 150 302 191 365 95C368 78 342 107 361 131C377 151 350 168 341 151Q393 139 432 65C454 18 389 80 373 160C421 87 431 102 415 137C407 158 417 163 454 135"/>
+                <path pathLength="1" stroke-width="4" d="M155 188Q277 176 393 187"/>
+              </g>
+            </svg>
+          </div>
+          <div class="project-text">
+            <h3>Brush</h3>
+            <p>My team at Texas State built Brush, a full-stack iOS app for daily drawing challenges. Friends have 15 minutes to sketch the same prompt, then award medals to their favorite drawings. We used Firebase to sync friend requests, track streaks, and keep score.</p>
+            <ul class="tags"><li>SwiftUI</li><li>PencilKit</li><li>Firebase</li><li>AVFoundation</li></ul>
+            <details class="implementation">
+              <summary>
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-13-4 16"/></svg>
+                How we built Brush
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg>
+              </summary>
+              <dl>
+                <div>
+                  <dt>Timed drawing</dt>
+                  <dd>We embedded a PencilKit canvas in SwiftUI with undo and redo controls. Players can submit early, or the timer submits their drawing when time runs out.</dd>
+                </div>
+                <div>
+                  <dt>From canvas to feed</dt>
+                  <dd>Brush saves a JPEG on the device before uploading it to Firebase Storage. Firestore pairs the image URL with the artist’s account and a server timestamp for the daily feed.</dd>
+                </div>
+                <div>
+                  <dt>Friend search</dt>
+                  <dd>To avoid a query on every keystroke, we wait for a 300 ms pause in typing. Swift task groups then check the results for existing friendships and pending requests in parallel.</dd>
+                </div>
+                <div>
+                  <dt>Two-way friendships</dt>
+                  <dd>A Firestore listener delivers requests in real time. When someone accepts, one batch updates both friend lists and deletes the request. All three changes succeed or fail together.</dd>
+                </div>
+                <div>
+                  <dt>Scoring and rankings</dt>
+                  <dd>A Firestore transaction limits each player to giving one gold, one silver, and one bronze medal per day. The leaderboard ranks friends by points earned, with gold worth 100, silver 25, and bronze 10.</dd>
+                </div>
+                <div>
+                  <dt>Video export</dt>
+                  <dd>Players can turn their artwork into an animated video to share. We render each frame in SwiftUI and use AVFoundation to encode a 12-second H.264 clip at 30 frames per second.</dd>
+                </div>
+              </dl>
+            </details>
+          </div>
+        </article>
+        <article class="project" id="card-recognition">
+          <div class="cover felt" aria-hidden="true">
+            <svg class="hand" viewBox="0 0 560 230" fill="none">
+              <defs>
+                <rect id="paper" x="-58" y="-84" width="116" height="168" rx="9" fill="#fffdf3" stroke="#ebe5d6"/>
+                <path id="heart" d="M0 23C-5 16-24 6-24-8C-24-22-7-27 0-13C7-27 24-22 24-8C24 6 5 16 0 23Z" fill="currentColor"/>
+                <path id="spade" d="M0-24C12-11 24-6 24 6A12 12 0 0 1 2 12Q3 19 9 24H-9Q-3 19-2 12A12 12 0 0 1-24 6C-24-6-12-11 0-24" fill="currentColor"/>
+              </defs>
+              <g font-family="Georgia,serif" font-size="24" font-weight="bold" text-anchor="middle" color="#d94130" fill="currentColor">
+                <g class="playing left" transform="translate(194 141) rotate(-22)">
+                  <use href="#paper"/>
+                  <text x="-42" y="-57">A</text><use href="#heart" transform="translate(-42 -44) scale(.32)"/>
+                  <use href="#heart" transform="scale(1.05)"/>
+                </g>
+                <g class="playing right" transform="translate(366 141) rotate(22)">
+                  <use href="#paper"/>
+                  <path d="m42-51 6 8-6 8-6-8zM0-25 19 0 0 25-19 0Z" fill="currentColor"/>
+                  <text x="42" y="-57">A</text>
+                </g>
+                <g class="playing" transform="translate(280 112)" color="#201e1b" fill="currentColor">
+                  <use href="#paper"/>
+                  <g id="index-ace"><text x="-42" y="-57">A</text><use href="#spade" transform="translate(-42 -44) scale(.33)"/></g>
+                  <use href="#index-ace" transform="rotate(180)"/>
+                  <use href="#spade" transform="scale(1.25)"/>
+                </g>
+              </g>
+              <g stroke="#a2efb3" stroke-width="3">
+                <path class="brackets" d="M214 49V20h29m74 0h29v29m0 126v29h-29m-74 0h-29v-29"/>
+                <path class="scan" d="M206 22h148"/>
+              </g>
+            </svg>
+          </div>
+          <div class="project-text">
+            <h3>Playing Card Recognition</h3>
+            <p>I used OpenCV to find a playing card in a photo and correct for the camera angle. The program matches the corner symbols against templates, then labels the original photo with the rank and suit.</p>
+            <ul class="tags"><li>Python</li><li>OpenCV</li><li>NumPy</li></ul>
+            <div class="project-links">
+              <a href="https://github.com/jeaflynn/Final-CS-4337" aria-label="Playing Card Recognition source on GitHub"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+            </div>
+          </div>
+        </article>
+        <article class="project" id="algorithm-visualizer">
+          <div class="cover sorting" aria-hidden="true">
+            <svg class="bars" viewBox="0 0 560 230" fill="#ffba6d">
+              <g stroke="#fff4dc" stroke-opacity=".13" stroke-dasharray="3 5">
+                <path d="M58 48h444M58 96h444M58 144h444"/>
+              </g>
+              <path stroke="#b9ac96" d="M58 192H502"/>
+              <g transform="translate(81 192)">
+                <rect x="0" y="-94" width="16" height="94" rx="2"/>
+                <rect x="22" y="-42" width="16" height="42" rx="2"/>
+                <rect x="44" y="-132" width="16" height="132" rx="2"/>
+                <rect x="66" y="-70" width="16" height="70" rx="2"/>
+                <rect x="88" y="-115" width="16" height="115" rx="2"/>
+                <rect x="110" y="-55" width="16" height="55" rx="2"/>
+                <rect x="132" y="-148" width="16" height="148" rx="2"/>
+                <rect x="154" y="-82" width="16" height="82" rx="2"/>
+                <rect x="176" y="-158" width="16" height="158" rx="2"/>
+                <rect x="198" y="-105" width="16" height="105" rx="2"/>
+                <rect x="220" y="-61" width="16" height="61" rx="2"/>
+                <rect x="242" y="-122" width="16" height="122" rx="2"/>
+                <rect x="264" y="-36" width="16" height="36" rx="2"/>
+                <rect x="286" y="-75" width="16" height="75" rx="2"/>
+                <rect x="308" y="-101" width="16" height="101" rx="2"/>
+                <rect x="330" y="-50" width="16" height="50" rx="2"/>
+                <rect x="352" y="-140" width="16" height="140" rx="2"/>
+                <rect x="374" y="-90" width="16" height="90" rx="2"/>
+              </g>
+            </svg>
+          </div>
+          <div class="project-text">
+            <h3>Algorithm Visualizer</h3>
+            <p>Generate an array and watch bubble sort work through it. I animated each comparison and swap so you can follow the largest unsorted value to its final position on each pass.</p>
+            <ul class="tags"><li>JavaScript</li><li>HTML</li><li>CSS</li></ul>
+            <div class="project-links">
+              <a href="https://jflynn.dev/algorithm-visualizer/" aria-label="Run the algorithm visualizer"><svg aria-hidden="true"><use href="#play"/></svg>Live demo</a>
+              <a href="https://github.com/jeaflynn/algorithm-visualizer" aria-label="Algorithm Visualizer source on GitHub"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+            </div>
+          </div>
+        </article>
+        <article class="project" id="qr-generator">
+          <div class="cover qr" aria-hidden="true">
+            <div class="qr-frame">
+              <img src="images/site-qr.svg" width="165" height="165" alt="">
+            </div>
+          </div>
+          <div class="project-text">
+            <h3>QR Code Generator</h3>
+            <p>Turn text or a URL into a downloadable PNG. I used the Canvas API to reveal the code one square at a time while keeping the exported image sharp.</p>
+            <ul class="tags"><li>JavaScript</li><li>Canvas API</li><li>QRCode.js</li></ul>
+            <div class="project-links">
+              <a href="https://jflynn.dev/QR/" aria-label="Try the QR code generator"><svg aria-hidden="true"><use href="#play"/></svg>Live demo</a>
+              <a href="https://github.com/jeaflynn/QR" aria-label="QR Code Generator source on GitHub"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <div class="career">
+      <div class="wrap section">
+        <section id="experience" aria-labelledby="experience-title">
+          <h2 id="experience-title">Experience<span>.</span></h2>
+          <div class="timeline">
+            <article>
+              <div class="employer"><h3>SAP NS2</h3><p>May 2026 – Aug 2026</p></div>
+              <div>
+                <h4>Cloud DevOps Engineer Intern</h4>
+                <p>I automated cloud provisioning and system configuration with Terraform and Ansible. I also packaged applications with Docker and managed versioned container images.</p>
+              </div>
+            </article>
+            <article>
+              <div class="employer"><h3>Texas State University</h3><p>Aug 2025 – May 2026</p></div>
+              <div>
+                <h4>Computer Science Teaching Assistant</h4>
+                <p>I reviewed assignments in object-oriented programming and software engineering. For teams building full-stack applications, I gave feedback on code, test coverage, and design decisions.</p>
+              </div>
+            </article>
+            <article>
+              <div class="employer"><h3>U.S. Army</h3><p>Aug 2019 – Jul 2023</p></div>
+              <div>
+                <h4>Combat Medic</h4>
+                <p>I provided emergency care, led medical training, and helped coordinate vaccination operations with FEMA that supported the distribution of over 300,000 doses.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="skills" aria-labelledby="skills-title">
+          <h2 id="skills-title">Technical skills<span>.</span></h2>
+          <dl class="stack">
+            <div><dt>Languages</dt><dd>Python, JavaScript, Swift, Java, C/C++, HTML, CSS, HCL</dd></div>
+            <div><dt>Frameworks &amp; libraries</dt><dd>SwiftUI, Firebase, React, Flask, OpenCV, NumPy, JUnit</dd></div>
+            <div><dt>Cloud &amp; tools</dt><dd>AWS, Terraform, Ansible, Docker, Kubernetes, Linux, Git, JFrog Artifactory</dd></div>
+          </dl>
+        </section>
+      </div>
     </div>
-</div>
 
-    <section id="about" class="section">
-        <div class="container">
-            <h2>About Me</h2>
-            <div class="about-content">
-                <div class="about-text">
-                    <p>I transitioned from a military career in healthcare into software engineering, bringing with me a mindset shaped by 
-                        accountability, adaptability, and working under real pressure. As an Army combat medic, I learned how to make clear 
-                        decisions in chaotic environments, communicate effectively when things are moving fast, and take ownership when the 
-                        stakes are high. That foundation still drives how I approach building software today. </p>
-
-                    <p>Most of my time is spent coding, experimenting, and pushing myself beyond the classroom. Between rigorous coursework, 
-                        independent projects, and team-based development, I've built software across mobile, frontend, and backend systems using 
-                        Swift, Java, Python, C++, and JavaScript. I'm drawn to projects that require thinking end-to-end, where technical decisions, 
-                        performance tradeoffs, and user experience all intersect. I care about building things that feel solid, responsive, and 
-                        intentionally designed.</p>
-
-                    <p>Outside of development, I stay heavily involved on campus. I serve as a Computer Science Teaching Assistant, reviewing and 
-                        evaluating a wide range of student code and helping others improve how they think about software design. I also serve as 
-                        both a University and Presidential Ambassador for my school, roles which require selection based on academic standing, 
-                        professionalism, and the ability to represent the university in high-stakes environments. In addition, I am the Vice 
-                        President of my fraternity, where I help lead organizational strategy, coordinate teams, and balance priorities across 
-                        academics, operations, and community engagement. </p>
-
-                    <p>Balancing engineering, leadership, and service has made me disciplined, curious, and comfortable taking initiative. I take 
-                        my work seriously, but I also believe teams do their best work when the environment is collaborative, upbeat, and human. 
-                        I enjoy being the person who brings energy to the room, keeps people laughing when things get stressful, and still ships 
-                        good work at the end of the day.</p>
-                </div>
-            </div>
-        </div>
+    <section class="wrap section about" id="about" aria-labelledby="about-title">
+      <div class="portrait"><img src="images/jesse.webp" loading="lazy" width="720" height="900" alt="Jesse Flynn"></div>
+      <div class="bio">
+        <h2 id="about-title">About me<span>.</span></h2>
+        <p>I spent four years as an Army combat medic before coming to Texas State to study computer science. I started out building apps with classmates. A summer in DevOps got me just as interested in what happens after we push our code.</p>
+        <p>One of my favorite parts of college was spending a summer in Nagoya studying Japanese. When I got home, I built a <a href="https://jflynn.dev/Gilman/">study abroad checklist</a> for other STEM students trying to fit a trip like mine into their degree plans.</p>
+        <p>Outside of school, I like trying new recipes and playing video games with my brothers. My gray and white tuxedo cat inspired the illustration at the top of this page.</p>
+      </div>
     </section>
 
-    <section id="projects" class="section">
-        <div class="container">
-            <h2>Projects</h2>
-            <div class="projects-grid">
-                <div class="project-card">
-                    <h3>Brush</h3>
-                    <p>A social iOS drawing app featuring daily prompts, user-generated artwork, and real-time backend synchronization with per-user usage tracking.</p>
-                    <div class="project-tech">
-                        <span>Swift</span>
-                        <span>iOS</span>
-                        <span>Firebase</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://bitbucket.org/cs3398-nemoidians-f25/brush/src/main/" target="_blank"><i class="fab fa-bitbucket"></i> Code</a>
-                        <a href="https://youtube.com" target="_blank"><i class="fas fa-play-circle"></i> Preview</a>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <h3>Algorithm Visualizer</h3>
-                    <p>An interactive tool for visualizing sorting algorithms including Bubble Sort, with more algorithms coming soon.</p>
-                    <div class="project-tech">
-                        <span>HTML</span>
-                        <span>CSS</span>
-                        <span>JavaScript</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://github.com/jeaflynn/algorithm-visualizer" target="_blank"><i class="fab fa-github"></i> Code</a>
-                        <a href="https://jeaflynn.github.io/algorithm-visualizer" target="_blank"><i class="fas fa-external-link-alt"></i> Demo</a>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <h3>QR Code Generator</h3>
-                    <p>A developer-themed QR code generator with unique visual features including pixel-by-pixel animation and customizable sizes.</p>
-                    <div class="project-tech">
-                        <span>HTML</span>
-                        <span>CSS</span>
-                        <span>JavaScript</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://github.com/jeaflynn/QR" target="_blank"><i class="fab fa-github"></i> Code</a>
-                        <a href="https://jeaflynn.github.io/QR" target="_blank"><i class="fas fa-external-link-alt"></i> Demo</a>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <h3>STEM Study Abroad Checklist</h3>
-                    <p>A web application to help STEM students navigate the study abroad process with focus on Gilman Scholarship applications.</p>
-                    <div class="project-tech">
-                        <span>HTML</span>
-                        <span>CSS</span>
-                        <span>JavaScript</span>
-                        <span>Local Storage</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://github.com/jeaflynn/Gilman/" target="_blank"><i class="fab fa-github"></i> Code</a>
-                        <a href="https://jeaflynn.github.io/Gilman/" target="_blank"><i class="fas fa-external-link-alt"></i> Demo</a>
-                    </div>
-                </div>
-                <!-- Add more project cards here -->
-                <div class="project-card future">
-                    <h3>Coming Soon</h3>
-                    <p>More projects are in development. Check back later!</p>
-                </div>
-            </div>
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="wrap section">
+        <h2 id="contact-title">Get in touch<span>.</span></h2>
+        <p>I’m looking for a full-time role after graduation. If you think I’d be a good fit for your team, I’d love to hear from you.</p>
+        <div class="contact-links">
+          <div class="contact-email">
+            <a id="email" href="mailto:jesseflynn@txstate.edu"><svg aria-hidden="true"><use href="#mail"/></svg>jesseflynn@txstate.edu</a>
+            <button id="copy-email" class="icon-button" aria-label="Copy email address" type="button" hidden><svg aria-hidden="true"><use href="#copy"/></svg></button>
+            <span id="copy-status" role="status"></span>
+          </div>
+          <a href="https://github.com/jeaflynn"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+          <a href="https://www.linkedin.com/in/jessefly/"><svg aria-hidden="true"><use href="#linkedin"/></svg>LinkedIn</a>
         </div>
+      </div>
     </section>
-
-    <section id="skills" class="section">
-        <div class="container">
-            <h2>Skills</h2>
-            <div class="skills-grid">
-                <div class="skill-category">
-                    <h3>Languages</h3>
-                    <ul>
-                        <li>C/C++</li>
-                        <li>Java</li>
-                        <li>Python</li>
-                        <li>JavaScript</li>
-                        <li>HTML/CSS</li>
-                        <li>Swift</li>
-                    </ul>
-                </div>
-                <div class="skill-category">
-                    <h3>Technologies & Tools</h3>
-                    <ul>
-                        <li>Firebase (Firestore/Auth)</li>
-                        <li>Git & Version Control</li>
-                        <li>iOS SDK & Xcode</li>
-                        <li>React & Flask</li>
-                        <li>OpenCV & NumPy</li>
-                        <li>Canvas API</li>
-                    </ul>
-                </div>
-                <div class="skill-category">
-                    <h3>Core Competencies</h3>
-                    <ul>
-                        <li>Data Structures & Algorithms</li>
-                        <li>Object-Oriented Design</li>
-                        <li>Agile Development</li>
-                        <li>Full-Stack Development</li>
-                        <li>Code Review & Testing</li>
-                        <li>Technical Communication</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="contact" class="section">
-        <div class="container">
-            <h2>Contact</h2>
-            <p>Feel free to reach out to me for collaboration or opportunities.</p>
-            <div class="contact-links">
-                <a href="mailto:bsw80@txstate.edu"><i class="fas fa-envelope"></i> Email</a>
-                <a href="https://github.com/jeaflynn" target="_blank"><i class="fab fa-github"></i> GitHub</a>
-                <a href="https://www.linkedin.com/in/jessefly/" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
-            </div>
-        </div>
-    </section>
-
-    <footer>
-        <div class="container">
-            <p>&copy; 2025 Jesse Flynn. All rights reserved.</p>
-        </div>
-    </footer>
-
-    <script src="script.js"></script>
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <small>© <span id="year">2026</span> Jesse Flynn</small>
+      <a href="#home">Back to top</a>
+    </div>
+  </footer>
 </body>
 </html>
