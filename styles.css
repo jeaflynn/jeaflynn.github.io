@@ -192,9 +192,14 @@ h2 { font-size: clamp(2rem, 2.9vw, 2.58rem); letter-spacing: -.06em; }
 .implementation summary::-webkit-details-marker { display: none; }
 .implementation summary svg:last-child { width: 1rem; }
 .implementation[open] summary svg:last-child { transform: rotate(180deg); }
-.implementation dl { margin-top: .65rem; padding-left: 1rem; border-left: 2px solid var(--accent); }
+.implementation dl {
+  display: grid;
+  gap: 1.25rem var(--column-gap);
+  margin-top: .65rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--accent);
+}
 .implementation dt { font-weight: 700; margin-bottom: .2rem; }
-.implementation dt:not(:first-child) { margin-top: 1rem; }
 
 /* Share row heights so the notes always start below both project links. */
 @supports (grid-template-rows: subgrid) {
@@ -211,16 +216,14 @@ h2 { font-size: clamp(2rem, 2.9vw, 2.58rem); letter-spacing: -.06em; }
     .project-links { align-self: start; }
     .implementation dl {
       width: calc(200% + var(--column-gap));
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      grid-template-rows: auto 1fr;
-      grid-auto-flow: column;
-      column-gap: var(--column-gap);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       background: var(--tint);
       border-left-width: 3px;
       padding: 1.3rem 1.5rem;
     }
-    .implementation dt:not(:first-child) { margin-top: 0; }
+  }
+  @media (width > 60rem) {
+    .implementation dl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
 }
 
@@ -339,6 +342,9 @@ dd, .bio p, #contact p { color: var(--body); letter-spacing: -.012em; text-wrap:
 }
 @media (max-width: 23.4rem) {
   .header-actions .btn svg { display: none; }
+  .contact-email { padding-inline: .7rem .2rem; gap: .2rem; }
+  .contact-email a svg { display: none; }
+  #copy-email { margin-left: 0; }
   .cta a:not(.btn) { font-size: 0; width: 2.6rem; }
   .cta a:not(.btn) svg { width: 1.55rem; height: 1.55rem; }
   .cta .btn { padding-inline: 1rem; }

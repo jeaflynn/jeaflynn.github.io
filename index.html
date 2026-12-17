@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Jesse Flynn | Computer Science at Texas State</title>
-  <meta name="description" content="Jesse Flynn, a Texas State computer science senior graduating in May 2027. Explore my work in mobile and web development, computer vision, and cloud infrastructure.">
+  <meta name="description" content="Jesse Flynn is an Army veteran and computer science senior in the Honors College at Texas State. Explore his work in software development and cloud engineering.">
   <meta name="theme-color" content="#fcfbf8">
   <link rel="canonical" href="https://jflynn.dev/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://jflynn.dev/">
   <meta property="og:title" content="Jesse Flynn | Computer Science at Texas State">
-  <meta property="og:description" content="Jesse Flynn’s work in app development, computer vision, and cloud engineering.">
+  <meta property="og:description" content="Software projects and cloud engineering experience from Jesse Flynn, an Army veteran and computer science senior at Texas State.">
   <meta property="og:image" content="https://jflynn.dev/images/desk.webp">
   <meta property="og:image:alt" content="Pixel art of a gray and white tuxedo cat asleep on a vintage computer.">
   <link rel="icon" href="images/prompt.svg" type="image/svg+xml" sizes="any">
@@ -59,7 +59,7 @@
           </div>
           <h1 id="name">Jesse Flynn<span>.</span></h1>
           <p class="role">Computer Science at Texas State</p>
-          <p class="lead">I build apps for iOS and the web. I’ve also written computer vision software in Python and automated cloud infrastructure as a DevOps intern.</p>
+          <p class="lead">I’m an Army veteran and Honors College senior with experience building software and automating the infrastructure behind it.</p>
           <div class="cta">
             <a class="btn primary" href="Jesse-Flynn-Resume.pdf" target="_blank" rel="noopener" aria-label="View résumé (PDF, opens in a new tab)"><svg aria-hidden="true"><use href="#file"/></svg>Résumé</a>
             <a href="https://github.com/jeaflynn" aria-label="GitHub"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
@@ -93,21 +93,39 @@
           </div>
           <div class="project-text">
             <h3>Brush</h3>
-            <p>My team at Texas State built an iOS app where friends get 15 minutes to draw the day’s prompt. They share their drawings and award medals that determine their leaderboard rankings.</p>
-            <ul class="tags"><li>SwiftUI</li><li>PencilKit</li><li>Firebase</li></ul>
+            <p>My team at Texas State built Brush, a full-stack iOS app for daily drawing challenges. Friends have 15 minutes to sketch the same prompt, then award medals to their favorite drawings. We used Firebase to sync friend requests, track streaks, and keep score.</p>
+            <ul class="tags"><li>SwiftUI</li><li>PencilKit</li><li>Firebase</li><li>AVFoundation</li></ul>
             <details class="implementation">
               <summary>
                 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-13-4 16"/></svg>
-                How it works
+                How we built Brush
                 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg>
               </summary>
               <dl>
-                <dt>Timed drawings</dt>
-                <dd>We embedded a PencilKit canvas in SwiftUI. When time runs out, Brush saves the drawing on the device and uploads a JPEG to Firebase Storage.</dd>
-                <dt>Friend search</dt>
-                <dd>After a 300 ms pause in typing, Brush searches Firestore for usernames. Swift task groups check matches in parallel for friendships and pending requests.</dd>
-                <dt>Two-way friendships</dt>
-                <dd>A Firestore listener delivers requests in real time. Accepting one updates both friends lists and clears the request in one batch, so all three changes succeed or fail together.</dd>
+                <div>
+                  <dt>Timed drawing</dt>
+                  <dd>We embedded a PencilKit canvas in SwiftUI with undo and redo controls. Players can submit early, or the timer submits their drawing when time runs out.</dd>
+                </div>
+                <div>
+                  <dt>From canvas to feed</dt>
+                  <dd>Brush saves a JPEG on the device before uploading it to Firebase Storage. Firestore pairs the image URL with the artist’s account and a server timestamp for the daily feed.</dd>
+                </div>
+                <div>
+                  <dt>Friend search</dt>
+                  <dd>To avoid a query on every keystroke, we wait for a 300 ms pause in typing. Swift task groups then check the results for existing friendships and pending requests in parallel.</dd>
+                </div>
+                <div>
+                  <dt>Two-way friendships</dt>
+                  <dd>A Firestore listener delivers requests in real time. When someone accepts, one batch updates both friend lists and deletes the request. All three changes succeed or fail together.</dd>
+                </div>
+                <div>
+                  <dt>Scoring and rankings</dt>
+                  <dd>A Firestore transaction limits each player to giving one gold, one silver, and one bronze medal per day. The leaderboard ranks friends by points earned, with gold worth 100, silver 25, and bronze 10.</dd>
+                </div>
+                <div>
+                  <dt>Video export</dt>
+                  <dd>Players can turn their artwork into an animated video to share. We render each frame in SwiftUI and use AVFoundation to encode a 12-second H.264 clip at 30 frames per second.</dd>
+                </div>
               </dl>
             </details>
           </div>
@@ -255,9 +273,9 @@
       <div class="portrait"><img src="images/jesse.webp" loading="lazy" width="720" height="900" alt="Jesse Flynn"></div>
       <div class="bio">
         <h2 id="about-title">About me<span>.</span></h2>
-        <p>I spent four years as an Army combat medic before coming to Texas State to study computer science. I started out building apps, and my DevOps internship got me curious about everything that happens after I push the code.</p>
-        <p>I like problems that look simple at first, which is how I ended up spending so much time thinking about sideways playing cards. My card reader tries all four rotations and keeps the one with the strongest match for both rank and suit.</p>
-        <p>I also spent a summer studying Japanese in Nagoya. When I got back, I built a <a href="https://jflynn.dev/Gilman/">study abroad checklist</a> for other STEM students. In my free time, I like trying new recipes and playing games with my brothers.</p>
+        <p>I spent four years as an Army combat medic before coming to Texas State to study computer science. I started out building apps with classmates. A summer in DevOps got me just as interested in what happens after we push our code.</p>
+        <p>One of my favorite parts of college was spending a summer in Nagoya studying Japanese. When I got home, I built a <a href="https://jflynn.dev/Gilman/">study abroad checklist</a> for other STEM students trying to fit a trip like mine into their degree plans.</p>
+        <p>Outside of school, I like trying new recipes and playing video games with my brothers. My gray and white tuxedo cat inspired the illustration at the top of this page.</p>
       </div>
     </section>
 
@@ -267,7 +285,7 @@
         <p>I’m looking for a full-time role after graduation. If you think I’d be a good fit for your team, I’d love to hear from you.</p>
         <div class="contact-links">
           <div class="contact-email">
-            <a id="email" href="mailto:bsw80@txstate.edu"><svg aria-hidden="true"><use href="#mail"/></svg>bsw80@txstate.edu</a>
+            <a id="email" href="mailto:jesseflynn@txstate.edu"><svg aria-hidden="true"><use href="#mail"/></svg>jesseflynn@txstate.edu</a>
             <button id="copy-email" class="icon-button" aria-label="Copy email address" type="button" hidden><svg aria-hidden="true"><use href="#copy"/></svg></button>
             <span id="copy-status" role="status"></span>
           </div>
