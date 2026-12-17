@@ -26,7 +26,7 @@
   --nav-height: 5.1rem;
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-height) + 1.75rem); }
+html { scroll-behavior: smooth; scroll-padding-top: var(--header-height, calc(var(--nav-height) + 1px)); }
 body {
   margin: 0;
   color: var(--ink);
@@ -115,7 +115,7 @@ h1 span { margin-left: .06em; }
 .cta a:not(.btn):hover, .footer-inner a:hover { color: var(--accent); }
 .cta svg { width: 1.35rem; height: 1.35rem; }
 .station { position: relative; width: 100%; mix-blend-mode: multiply; }
-.station img { width: 100%; image-rendering: pixelated; }
+.station img { width: 100%; }
 /* Briefly blink the amber cursor on the CRT. The underlying image is complete. */
 @media (prefers-reduced-motion: no-preference) {
   .station::after {
@@ -229,6 +229,9 @@ h2 { font-size: clamp(2rem, 2.9vw, 2.58rem); letter-spacing: -.06em; }
 
 /* Experience, skills and profile */
 .career { background: var(--tint); border-block: 1px solid var(--line); }
+/* Keep the space above each heading inside its navigation target. */
+#experience { padding-bottom: 0; }
+#skills { padding-top: 4.5rem; }
 .career h2 { margin-bottom: 2.1rem; }
 .timeline article, .stack div { display: grid; grid-template-columns: 34% 1fr; gap: 1.5rem; border-top: 1px solid var(--line); }
 .timeline article { padding-block: 1.75rem; }
@@ -237,7 +240,6 @@ h2 { font-size: clamp(2rem, 2.9vw, 2.58rem); letter-spacing: -.06em; }
 .employer p { font: .91rem/1.5 var(--mono); }
 .timeline p { color: var(--body); margin-top: .6rem; max-width: 68ch; font-size: 1.055rem; }
 .timeline .employer p { font-size: .9rem; }
-#skills { margin-top: 4.5rem; }
 .stack div { padding: 1.12rem 0; font-size: 1.07rem; }
 .stack div:last-child { border-bottom: 1px solid var(--line); }
 .stack dt { font-weight: bold; letter-spacing: -.02em; }
@@ -322,7 +324,7 @@ dd, .bio p, #contact p { color: var(--body); letter-spacing: -.012em; text-wrap:
   .timeline p, .stack div, .project p { font-size: 1rem; }
   .timeline h4 { color: var(--accent); font-size: 1.06rem; }
   .career h2 { margin-bottom: 1.5rem; }
-  #skills { margin-top: 3rem; }
+  #skills { padding-top: 3rem; }
   .stack div { gap: .25rem; }
   .about { display: flex; flex-direction: column; align-items: flex-start; gap: 1.6rem; }
   .portrait { width: min(52%, 13rem); }

@@ -26,6 +26,15 @@ function layoutMenu() {
 
 layoutMenu();
 compact.addEventListener("change", layoutMenu);
+
+// Reserve the actual sticky header height, including wrapping and text zoom.
+if ("ResizeObserver" in window) {
+  const headerSize = new ResizeObserver(() => {
+    document.documentElement.style.setProperty("--header-height", `${header.offsetHeight}px`);
+  });
+  headerSize.observe(header);
+}
+
 menu.addEventListener("click", () => setMenu(menu.getAttribute("aria-expanded") !== "true"));
 document.addEventListener("click", event => {
   if (!menu.contains(event.target)) setMenu(false);
