@@ -14,8 +14,7 @@ class Portfolio(HTMLParser):
         self.ids = set()
         self.links = set()
         self.errors = []
-        self.filters = set()
-        self.categories = set()
+        self.references = set()
 
     def handle_starttag(self, tag, attrs):
         values = dict(attrs)
@@ -26,12 +25,14 @@ class Portfolio(HTMLParser):
             self.ids.add(name)
         if tag == "img" and "alt" not in values:
             self.errors.append(f"Missing alt attribute on line {self.getpos()[0]}")
-        if "data-filter" in values:
-            self.filters.add(values["data-filter"])
-        if "data-kind" in values:
-            self.categories.add(values["data-kind"])
+        for attr in ("aria-labelledby", "aria-controls", "aria-describedby"):
+            self.references.update((values.get(attr) or "").split())
+        if tag == "a" and not (values.get("href") or "").strip():
+            self.errors.append(f"Missing link on line {self.getpos()[0]}")
+        if tag in ("img", "script") and "src" in values and not (values["src"] or "").strip():
+            self.errors.append(f"Empty source on line {self.getpos()[0]}")
         for attr in ("href", "src"):
-            if attr in values:
+            if values.get(attr):
                 self.links.add(values[attr])
 
 
@@ -52,8 +53,8 @@ def check():
         elif target.fragment not in page.ids:
             page.errors.append(f"Unresolved link {link!r}")
 
-    if page.filters != page.categories | {"all"}:
-        page.errors.append("Project filters and categories do not match")
+    for name in sorted(page.references - page.ids):
+        page.errors.append(f"Unresolved accessibility reference {name!r}")
     if (ROOT / "CNAME").read_text().strip() != "jflynn.dev":
         page.errors.append("Unexpected GitHub Pages domain")
     if page.errors:

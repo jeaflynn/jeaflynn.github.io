@@ -1,11 +1,10 @@
 "use strict";
 
 const select = (selector, root = document) => root.querySelector(selector);
-const projects = [...document.querySelectorAll(".project")];
 const email = select("#email").textContent;
 select("#year").textContent = new Date().getFullYear();
 
-// Without JS the navigation stays visible and each project is a native disclosure.
+// Without JavaScript, keep the full set of navigation links visible.
 const header = select(".site-header");
 const nav = select("#nav");
 const menu = select(".menu-toggle");
@@ -57,106 +56,6 @@ updateNavigation();
 window.addEventListener("scroll", updateNavigation, { passive: true });
 window.addEventListener("resize", updateNavigation);
 
-const filters = select(".filters");
-filters.hidden = false;
-filters.addEventListener("click", event => {
-  const button = event.target.closest("[data-filter]");
-  if (!button) return;
-  for (const item of filters.children) item.setAttribute("aria-pressed", String(item === button));
-  const kind = button.dataset.filter;
-  for (const project of projects) {
-    project.hidden = kind !== "all" && project.dataset.kind !== kind;
-  }
-  const count = projects.filter(project => !project.hidden).length;
-  select("#result-count").textContent = `Showing ${count} projects`;
-});
-
-const modal = select("#project-dialog");
-const content = select(".project-content");
-const terminal = select("#terminal");
-if (typeof modal.showModal === "function") {
-  for (const project of projects) {
-    const summary = select("summary", project);
-    summary.setAttribute("aria-haspopup", "dialog");
-    summary.addEventListener("click", event => {
-      event.preventDefault();
-      content.className = "project-content " + project.classList[1];
-      const info = select(".info", project).cloneNode(true);
-      select("#project-title").textContent = select("strong", info).textContent;
-      select("strong", info).remove();
-      const notes = select(".notes", project).cloneNode(true);
-      content.replaceChildren(select(".cover", project).cloneNode(true), info, notes);
-      const pad = select(".sketch", notes);
-      if (pad) initSketch(pad);
-      const simulation = select(".route-test", notes);
-      if (simulation) initRouteTest(simulation);
-      modal.showModal();
-      modal.scrollTop = 0;
-    });
-  }
-  modal.addEventListener("close", () => content.replaceChildren());
-
-  for (const dialog of [modal, terminal]) {
-    dialog.addEventListener("click", event => {
-      if (event.target !== dialog) return;
-      const box = dialog.getBoundingClientRect();
-      const outside = event.clientX < box.left || event.clientX > box.right ||
-        event.clientY < box.top || event.clientY > box.bottom;
-      if (outside) dialog.close();
-    });
-  }
-  for (const launch of document.querySelectorAll(".terminal-launch, .open-shell")) {
-    launch.hidden = false;
-    launch.addEventListener("click", () => terminal.showModal());
-  }
-}
-
-function initRouteTest(simulation) {
-  const toggle = select("input", simulation);
-  const status = select("[role=status]", simulation);
-  function showRoute() {
-    status.textContent = toggle.checked
-      ? "Success. B sends its reply through the peering connection to A’s private address."
-      : "Timeout. The request reaches B, but B has no route back to A’s network.";
-  }
-  simulation.hidden = false;
-  toggle.addEventListener("change", showRoute);
-  showRoute();
-}
-
-function initSketch(pad) {
-  const canvas = select("canvas", pad);
-  const ctx = canvas.getContext("2d");
-  const ink = select("input", pad);
-  if (!ctx) return;
-  pad.hidden = false;
-  ctx.lineWidth = 9;
-  ctx.lineJoin = ctx.lineCap = "round";
-  let pointer;
-  function draw(event) {
-    if (pointer !== event.pointerId) return;
-    const rect = canvas.getBoundingClientRect();
-    const x = (event.clientX - rect.left) * canvas.width / rect.width;
-    const y = (event.clientY - rect.top) * canvas.height / rect.height;
-    ctx.lineTo(x, y);
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.moveTo(x, y);
-  }
-  canvas.addEventListener("pointerdown", event => {
-    if (pointer !== undefined || event.button !== 0) return;
-    pointer = event.pointerId;
-    canvas.setPointerCapture(pointer);
-    ctx.strokeStyle = ink.value;
-    ctx.beginPath();
-    draw(event);
-    draw(event); // A tap draws a dot.
-  });
-  canvas.addEventListener("pointermove", draw);
-  canvas.addEventListener("lostpointercapture", () => { pointer = undefined; });
-  select("button", pad).addEventListener("click", () => ctx.clearRect(0, 0, canvas.width, canvas.height));
-}
-
 const copyButton = select("#copy-email");
 const copyStatus = select("#copy-status");
 let copyTimer;
@@ -175,44 +74,76 @@ if (navigator.clipboard?.writeText) {
     copyTimer = setTimeout(() => { copyStatus.textContent = ""; }, 2800);
   });
 }
+// Use the SVG's own bar heights as input. Only animate neighboring swaps.
+function sortBars(cover) {
+  const bars = [...cover.querySelectorAll("rect")];
+  const positions = bars.map(bar => Number(bar.getAttribute("x")));
+  const order = bars.map((_, index) => index);
+  const height = index => Number(bars[index].getAttribute("height"));
+  const frames = bars.map(() => [{ transform: "translateX(0)" }]);
 
-// The terminal only displays portfolio content. Never evaluate input or send it to a server.
-const command = select("#command");
-const log = select("#history");
-const responses = new Map([
-  ["help", "whoami, projects, skills, contact, cat, clear, exit"],
-  ["whoami", "Jesse Flynn · " + select(".role").textContent + "\nAustin, TX · Texas State University"],
-  ["projects", projects.map(project => select("strong", project).textContent).join("\n")],
-  ["skills", [...document.querySelectorAll(".stack dd")].map(row => row.textContent).join("\n")],
-  ["contact", email + "\ngithub.com/jeaflynn · linkedin.com/in/jessefly"],
-  ["cat", " /ᐠ｡ꞈ｡ᐟ\\   zzz…\nThe server is up. The cat is asleep."],
-]);
-
-function run(input) {
-  const key = input.trim().toLowerCase();
-  command.value = "";
-  if (key === "exit") return terminal.close();
-  if (key === "clear") log.replaceChildren();
-  else if (key) {
-    const entry = document.createElement("p");
-    const label = document.createElement("b");
-    label.textContent = "$ " + input.trim();
-    entry.append(label, "\n", responses.get(key) ?? "Unknown command. Type help for options.");
-    log.append(entry);
-    if (log.childElementCount > 30) log.firstElementChild.remove();
+  for (let end = bars.length - 1; end > 0; end--) {
+    for (let j = 0; j < end; j++) {
+      if (height(order[j]) <= height(order[j + 1])) continue;
+      [order[j], order[j + 1]] = [order[j + 1], order[j]];
+      order.forEach((index, slot) => {
+        frames[index].push({ transform: `translateX(${positions[slot] - positions[index]}px)` });
+      });
+    }
   }
-  command.focus({ preventScroll: true });
-  terminal.scrollTop = terminal.scrollHeight;
+  bars.forEach((bar, index) => {
+    bar.style.transform = frames[index].at(-1).transform;
+    bar.animate(frames[index], 3400);
+  });
 }
 
-select("#prompt-form").addEventListener("submit", event => {
-  event.preventDefault();
-  run(command.value);
-});
-select(".commands").addEventListener("click", event => {
-  if (event.target.matches("button")) run(event.target.textContent);
-});
-terminal.addEventListener("close", () => {
-  command.value = "";
-  log.replaceChildren();
-});
+function playCover(cover) {
+  if (cover.getAnimations({ subtree: true }).some(animation => animation.playState === "running")) return;
+  if (cover.classList.contains("paint")) {
+    const strokes = select(".lettering g", cover);
+    let delay = 0;
+    [...strokes.children].forEach((path, i) => {
+      const duration = [720, 280, 1150, 320][i];
+      path.animate({ strokeDasharray: ["1 1", "1 1"], strokeDashoffset: [1, 0] },
+        { duration, delay, fill: "backwards", easing: "ease-in-out" });
+      delay += duration - 30;
+    });
+  } else if (cover.classList.contains("felt")) {
+    select(".scan", cover).animate([
+      { transform: "translateY(0)", opacity: 0 },
+      { opacity: 1, offset: .08 },
+      { transform: "translateY(180px)", opacity: 1, offset: .8 },
+      { transform: "translateY(180px)", opacity: 0 }
+    ], 1550);
+    select(".brackets", cover).animate({ opacity: [.15, 1] }, { delay: 1000, fill: "backwards", duration: 400 });
+  } else if (cover.classList.contains("sorting")) {
+    sortBars(cover);
+  } else if (cover.classList.contains("qr")) {
+    select("img", cover).animate({ clipPath: ["inset(0 0 100% 0)", "inset(0 0 0 0)"] },
+      { duration: 1250, easing: "steps(33)" });
+  }
+}
+
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+if ("IntersectionObserver" in window && Element.prototype.animate && Element.prototype.getAnimations) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.intersectionRatio < .55) continue;
+      observer.unobserve(entry.target);
+      if (!reducedMotion.matches) playCover(entry.target);
+    }
+  }, { threshold: .55 });
+  for (const cover of document.querySelectorAll(".cover")) {
+    observer.observe(cover);
+    cover.addEventListener("pointerenter", event => {
+      if (event.pointerType === "mouse" && !reducedMotion.matches) playCover(cover);
+    });
+  }
+  reducedMotion.addEventListener("change", () => {
+    if (reducedMotion.matches) {
+      document.querySelectorAll(".cover").forEach(cover => {
+        cover.getAnimations({ subtree: true }).forEach(animation => animation.cancel());
+      });
+    }
+  });
+}
